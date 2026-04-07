@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Neelam Mansinghani | Senior Accountant Portfolio</title>
+  <!-- Google Fonts: clean, professional serif + sans -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #dceaf5 0%, #c2dcf0 100%);
+      /* light slate blue / pale blue base */
+      font-family: 'Inter', sans-serif;
+      color: #1e2f3e;
+      line-height: 1.45;
+      padding: 2rem 1.5rem;
+    }
+
+    /* main container with soft minty-white card effect */
+    .resume-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background-color: #ffffffF0;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fdfb 100%);
+      border-radius: 2rem;
+      box-shadow: 0 25px 45px -12px rgba(30, 47, 62, 0.25), 0 4px 12px rgba(0,0,0,0.05);
+      overflow: hidden;
+      transition: all 0.2s ease;
+    }
+
+    /* inner grid: 2 columns on desktop, 1 on mobile */
+    .grid-layout {
+      display: grid;
+      grid-template-columns: 34% 66%;
+      gap: 0;
+    }
+
+    /* ========= LEFT SIDEBAR (Teal green / slate accents) ========= */
+    .sidebar {
+      background: #eef6f2;  /* soft mint base */
+      background: linear-gradient(125deg, #e6f3ed 0%, #d9eee5 100%);
+      padding: 2rem 1.8rem;
+      border-right: 1px solid #c2dfcf;
+      height: 100%;
+    }
+
+    .profile-header {
+      text-align: left;
+      margin-bottom: 2rem;
+    }
+
+    .name {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1f5e5c;  /* deep teal green */
+      letter-spacing: -0.3px;
+      line-height: 1.2;
+      margin-bottom: 0.3rem;
+    }
+
+    .title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #2c7a6e;
+      background: rgba(44, 122, 110, 0.12);
+      display: inline-block;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      letter-spacing: 0.3px;
+      margin-top: 0.4rem;
+    }
+
+    .contact-section, .skills-section, .languages-section, .achievements-side {
+      margin-top: 2rem;
+    }
+
+    .section-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #2b6b62;   /* teal green */
+      border-left: 4px solid #6cbcb0;
+      padding-left: 0.8rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      margin-bottom: 1rem;
+      font-size: 0.85rem;
+      color: #2c4b47;
+      word-break: break-word;
+    }
+
+    .contact-item i {
+      width: 1.6rem;
+      font-size: 1.1rem;
+      color: #2c7a6e;
+    }
+
+    .contact-item a {
+      color: #1e5a52;
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 500;
+    }
+
+    .contact-item a:hover {
+      color: #0f403a;
+      text-decoration: underline;
+    }
+
+    /* skills list */
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-badge {
+      background: white;
+      border-radius: 40px;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #235b53;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      border: 1px solid #c6e0d6;
+      background-color: #ffffffcc;
+      backdrop-filter: blur(2px);
+    }
+
+    .lang-list p {
+      font-weight: 500;
+      margin: 0.4rem 0;
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .lang-list span {
+      background: #d3eee5;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #1f665b;
+    }
+
+    .achievement-item {
+      background: rgba(255,255,240,0.6);
+      padding: 0.6rem 0.8rem;
+      border-radius: 16px;
+      margin-bottom: 0.8rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      border-left: 3px solid #48b5a5;
+      color: #1c4e48;
+    }
+
+    /* ========= RIGHT CONTENT (baby blue / pale blue + white) ========= */
+    .main-content {
+      background: #ffffff;
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    .right-section {
+      margin-bottom: 2rem;
+    }
+
+    .right-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #2f6d63;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+      border-bottom: 2px solid #bfe2da;
+      padding-bottom: 0.4rem;
+    }
+
+    .right-title i {
+      color: #52b4a6;
+      font-size: 1.2rem;
+    }
+
+    .profile-text {
+      background: #f4faf8;
+      padding: 1rem 1.2rem;
+      border-radius: 1.2rem;
+      color: #2c4f4a;
+      line-height: 1.5;
+      font-size: 0.92rem;
+      border: 1px solid #d9ebe5;
+      margin-bottom: 1.2rem;
+    }
+
+    .job-entry {
+      margin-bottom: 1.8rem;
+    }
+
+    .job-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 0.4rem;
+    }
+
+    .job-title {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #1e5a5a;
+    }
+
+    .company {
+      font-weight: 600;
+      color: #427e72;
+    }
+
+    .date {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #5f9289;
+      background: #e5f3ef;
+      padding: 0.2rem 0.8rem;
+      border-radius: 20px;
+    }
+
+    .job-desc {
+      padding-left: 0.2rem;
+      margin-top: 0.5rem;
+      list-style-type: none;
+    }
+
+    .job-desc li {
+      font-size: 0.85rem;
+      color: #2a4a45;
+      margin-bottom: 0.4rem;
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+    }
+
+    .job-desc li i {
+      color: #48b5a5;
+      font-size: 0.7rem;
+      margin-top: 0.2rem;
+      width: 1rem;
+    }
+
+    .achievements-main {
+      background: #eef9f5;
+      padding: 1rem 1.2rem;
+      border-radius: 1.2rem;
+      margin-top: 0.5rem;
+    }
+
+    .achievements-main p {
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-size: 0.88rem;
+    }
+
+    hr {
+      margin: 1rem 0;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(to right, #cfe8e0, transparent);
+    }
+
+    footer {
+      background: #eef3f0;
+      text-align: center;
+      padding: 1rem;
+      font-size: 0.75rem;
+      color: #52847a;
+      border-top: 1px solid #cde2da;
+    }
+
+    /* responsiveness */
+    @media (max-width: 780px) {
+      .grid-layout {
+        grid-template-columns: 1fr;
+      }
+      .sidebar {
+        border-right: none;
+        border-bottom: 1px solid #c2dfcf;
+      }
+      body {
+        padding: 1rem;
+      }
+      .main-content {
+        padding: 1.8rem;
+      }
+    }
+
+    /* subtle print readiness */
+    @media print {
+      body {
+        background: white;
+        padding: 0;
+      }
+      .resume-container {
+        box-shadow: none;
+        max-width: 100%;
+      }
+      .sidebar, .main-content {
+        break-inside: avoid;
+      }
+    }
+
+    /* icons & hover */
+    .skill-badge:hover {
+      background: #cbeae2;
+      transition: 0.1s;
+    }
+  </style>
+</head>
+<body>
+<div class="resume-container">
+  <div class="grid-layout">
+    <!-- LEFT SIDEBAR: slate + mint + teal green accents -->
+    <aside class="sidebar">
+      <div class="profile-header">
+        <div class="name">Neelam<br>Mansinghani</div>
+        <div class="title">Senior Accountant</div>
+      </div>
+
+      <div class="contact-section">
+        <div class="section-title">CONTACT</div>
+        <div class="contact-item">
+          <i class="fas fa-phone-alt"></i>
+          <span>+91 97238 09821</span>
+        </div>
+        <div class="contact-item">
+          <i class="fas fa-envelope"></i>
+          <a href="mailto:neelammansinghani1@gmail.com">neelammansinghani1@gmail.com</a>
+        </div>
+        <div class="contact-item">
+          <i class="fab fa-linkedin"></i>
+          <a href="#">linkedin.com/in/neelam-mansinghani</a>
+        </div>
+      </div>
+
+      <div class="skills-section">
+        <div class="section-title">KEY SKILLS</div>
+        <div class="skills-list">
+          <span class="skill-badge">Financial Accounting & Reporting</span>
+          <span class="skill-badge">GST & Taxation Compliance</span>
+          <span class="skill-badge">Tally / Accounting Software</span>
+          <span class="skill-badge">MS Excel (Advanced)</span>
+          <span class="skill-badge">Budgeting & Forecasting</span>
+          <span class="skill-badge">Audit Support</span>
+          <span class="skill-badge">Team Leadership & Coordination</span>
+        </div>
+      </div>
+
+      <div class="languages-section">
+        <div class="section-title">LANGUAGES</div>
+        <div class="lang-list">
+          <p><i class="fas fa-comment-dots" style="color:#2c7a6e; width:1.4rem;"></i> <span>English</span> <span>Hindi</span> <span>Gujarati</span> <span>Sindhi</span></p>
+        </div>
+      </div>
+
+      <div class="achievements-side">
+        <div class="section-title">ACHIEVEMENTS</div>
+        <div class="achievement-item">🏆 Promoted to Senior Accountant at Platonic Lifestyle Pvt. Ltd.</div>
+        <div class="achievement-item">📈 Successfully transitioned from teaching to corporate finance</div>
+        <div class="achievement-item">⚡ Improved financial reporting accuracy & process efficiency</div>
+      </div>
+    </aside>
+
+    <!-- RIGHT CONTENT: pale blue / baby blue vibes + clean finance context -->
+    <main class="main-content">
+      <!-- Profile summary -->
+      <div class="right-section">
+        <div class="right-title">
+          <i class="fas fa-user-check"></i> Professional Profile
+        </div>
+        <div class="profile-text">
+          Experienced and detail-oriented senior accountant with a strong background in financial management, accounting operations, and production coordination. Proven ability to manage financial records, streamline processes, and support organizational growth. Transitioned from education to corporate roles, bringing strong communication, analytical, and leadership skills.
+        </div>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="right-section">
+        <div class="right-title">
+          <i class="fas fa-briefcase"></i> Work Experience
+        </div>
+
+        <!-- Senior Accountant -->
+        <div class="job-entry">
+          <div class="job-header">
+            <div><span class="job-title">Senior Accountant</span> · <span class="company">Platonic Lifestyle Pvt. Ltd.</span></div>
+            <div class="date">2022 – Present</div>
+          </div>
+          <ul class="job-desc">
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Overseeing complete accounting operations and financial reporting</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Preparing balance sheets, profit & loss statements, and reconciliations</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Managing GST filings, taxation, and statutory compliance</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Monitoring accounts payable & receivable cycles</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Supporting audits and financial planning</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Supervising junior accounting staff</li>
+          </ul>
+        </div>
+
+        <!-- Accountant -->
+        <div class="job-entry">
+          <div class="job-header">
+            <div><span class="job-title">Accountant</span> · <span class="company">Platonic Lifestyle Pvt. Ltd.</span></div>
+            <div class="date">2021 – 2022</div>
+          </div>
+          <ul class="job-desc">
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Maintained ledgers, journals, and financial records</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Handled invoicing, payments, and bank reconciliations</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Assisted in audits and financial reporting</li>
+          </ul>
+        </div>
+
+        <!-- Production Manager -->
+        <div class="job-entry">
+          <div class="job-header">
+            <div><span class="job-title">Production Manager</span> · <span class="company">Book My Wish Pvt. Ltd.</span></div>
+            <div class="date">2020 – 2021</div>
+          </div>
+          <ul class="job-desc">
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Managed production workflow and scheduling</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Coordinated with teams for timely order execution</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Handled inventory and operational efficiency</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Streamlined processes to reduce delays</li>
+          </ul>
+        </div>
+
+        <!-- Educator role (teaching transition) -->
+        <div class="job-entry">
+          <div class="job-header">
+            <div><span class="job-title">Educator (Academic Role)</span> · <span class="company">Don Bosco School| Teaching Professional</span></div>
+            <div class="date">2013 – 2020</div>
+          </div>
+          <ul class="job-desc">
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Conducted classes and managed student learning activities</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Developed lesson plans and assessed performance</li>
+            <li><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Strengthened communication, planning, and leadership skills</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Education + achievements compact -->
+      <div class="right-section">
+        <div class="right-title">
+          <i class="fas fa-graduation-cap"></i> Education
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 1rem;">
+          <div><strong style="color:#2c7a6e;">Master of Commerce (M.Com)</strong><br>Gujarat University · 2016 – 2018</div>
+          <div><strong style="color:#2c7a6e;">Bachelor of Commerce (B.Com)</strong><br>Gujarat University · 2013 – 2016</div>
+        </div>
+      </div>
+
+      <!-- Achievements & recognition (additional) -->
+      <div class="achievements-main">
+        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.5rem;">
+          <i class="fas fa-trophy" style="color:#4aa393; font-size: 1.2rem;"></i>
+          <span style="font-weight: 700; color:#1d5b53;">Key Milestones</span>
+        </div>
+        <p><i class="fas fa-check-circle" style="color:#48b5a5;"></i> Promoted to Senior Accountant at Platonic Lifestyle Pvt. Ltd.</p>
+        <p><i class="fas fa-chart-line" style="color:#48b5a5;"></i> Successfully transitioned from teaching to corporate finance</p>
+        <p><i class="fas fa-file-invoice-dollar" style="color:#48b5a5;"></i> Improved financial reporting accuracy and process efficiency</p>
+        <p><i class="fas fa-users" style="color:#48b5a5;"></i> Supervised junior staff & streamlined accounts payable/receivable cycles</p>
+      </div>
+      <hr>
+      <div style="font-size: 0.75rem; display: flex; justify-content: space-between; color:#558e84;">
+        <span><i class="fas fa-calculator"></i> Expertise: Tally ERP, Advanced Excel, GST compliance</span>
+        <span><i class="fas fa-chart-pie"></i> Financial planning & audit support</span>
+      </div>
+    </main>
+  </div>
+  <footer>
+    <i class="fas fa-balance-scale"></i> Precision & Integrity | Senior Accountant with strategic financial oversight
+  </footer>
+</div>
+</body>
+</html>
